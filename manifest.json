@@ -1,0 +1,9 @@
+{
+  "name": "GeoMaster — география без границ",
+  "short_name": "GeoMaster",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c131d",
+  "theme_color": "#101722",
+  "description": "Бесплатная игра для изучения географии"
+}

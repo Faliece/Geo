@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101722">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GeoMaster">
+<link rel="manifest" href="manifest.json">
+<title>GeoMaster — география без границ</title>
+<style>
+:root{--bg:#0c131d;--panel:#151f2c;--panel2:#1b2939;--text:#f2f6fb;--muted:#91a1b4;--accent:#69d5b0;--accent2:#7ca8ff;--line:#28384b;--bad:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -5%,#1d3b49 0,transparent 35%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;padding:20px 17px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 25px}
+.brand{display:flex;align-items:center;gap:11px}.globe{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#69d5b0,#4d9ed2);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 25px #49b89a33}
+h1{font-size:21px;margin:0;letter-spacing:-.5px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.pill{background:#203a3a;color:var(--accent);border:1px solid #315a53;border-radius:99px;padding:8px 11px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(135deg,#1d3b46,#1a2b3d 65%,#202e47);border:1px solid #34505b;border-radius:24px;padding:21px;margin-bottom:19px;position:relative;overflow:hidden}
+.hero:after{content:"🌐";position:absolute;right:13px;top:17px;font-size:76px;opacity:.13}
+.eyebrow{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:800}
+.hero h2{font-size:25px;line-height:1.15;max-width:270px;margin:9px 0}.hero p{color:#bdcbd7;font-size:13px;line-height:1.5;max-width:290px;margin:0 0 17px}
+.primary{background:var(--accent);color:#082019;border-radius:13px;padding:13px 17px;font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-head h3{margin:0;font-size:16px}.small{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;color:var(--text);min-height:123px;transition:.15s}
+.tile:active,.choice:active{transform:scale(.98)}.tile .ico{font-size:25px}.tile b{display:block;margin:11px 0 4px;font-size:14px}.tile span{font-size:11px;color:var(--muted);line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.stat{background:#111c28;border:1px solid var(--line);border-radius:15px;padding:12px}.stat strong{font-size:20px;display:block}.stat small{color:var(--muted);font-size:10px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0d1622ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px}
+nav button{flex:1;max-width:170px;background:transparent;color:var(--muted);padding:8px 4px;border-radius:12px;font-size:10px}nav button.active{color:var(--accent);background:#1b3435}nav .ni{display:block;font-size:19px;margin-bottom:3px}
+.view{display:none}.view.active{display:block}
+.back{background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px;margin:2px 0 18px}
+.quizbox,.country-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:19px}
+.progress{height:6px;background:#29394a;border-radius:10px;overflow:hidden;margin:12px 0 20px}.progress div{height:100%;background:var(--accent);width:0;transition:.2s}
+.question{font-size:22px;font-weight:800;line-height:1.25;margin:15px 0 18px}
+.choices{display:grid;gap:9px}.choice{background:var(--panel2);border:1px solid #30445a;color:var(--text);padding:15px;border-radius:14px;text-align:left;font-weight:650}.choice.correct{border-color:var(--accent);background:#183c36}.choice.wrong{border-color:var(--bad);background:#42252b}
+.feedback{min-height:25px;margin:13px 0;color:var(--muted);font-size:13px}.next{width:100%;display:none}
+.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);outline:none;margin:8px 0 13px}
+.country-list{display:grid;gap:8px}.country-row{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:14px;color:var(--text);text-align:left}.flag{font-size:26px;width:34px}.country-row b{display:block;font-size:13px}.country-row small{color:var(--muted)}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}.detail-flag{font-size:48px}.detail h2{margin:8px 0 4px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.fact{background:var(--panel2);padding:12px;border-radius:13px}.fact small{display:block;color:var(--muted);font-size:10px}.fact b{font-size:14px;display:block;margin-top:4px}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}.empty{padding:30px;text-align:center;color:var(--muted)}
+@media(min-width:600px){.app{padding-top:30px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="globe">🌍</div><div><h1>GeoMaster</h1><div class="sub">География без границ</div></div></div><div class="pill">ВСЁ БЕСПЛАТНО</div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow">Твоя географическая экспедиция</div><h2>Знай мир лучше</h2><p>Изучай страны, проверяй себя и постепенно открывай весь мир.</p><button class="primary" onclick="startQuiz('capitals')">Начать тренировку →</button></div>
+<div class="section-head"><h3>Режимы обучения</h3><span class="small">Выбирай тему</span></div>
+<div class="grid">
+<button class="tile" onclick="startQuiz('capitals')"><div class="ico">🏛️</div><b>Столицы</b><span>Угадай столицу страны</span></button>
+<button class="tile" onclick="startQuiz('countries')"><div class="ico">🗺️</div><b>Страны</b><span>Узнай страну по столице</span></button>
+<button class="tile" onclick="startQuiz('flags')"><div class="ico">🏳️</div><b>Флаги</b><span>Запоминай государственные флаги</span></button>
+<button class="tile" onclick="showView('atlas')"><div class="ico">📚</div><b>Атлас</b><span>Изучай страны и факты</span></button>
+</div>
+<div class="section-head"><h3>Твой прогресс</h3><span class="small">На этом устройстве</span></div>
+<div class="stats"><div class="stat"><strong id="statAnswered">0</strong><small>Ответов</small></div><div class="stat"><strong id="statCorrect">0%</strong><small>Точность</small></div><div class="stat"><strong id="statBest">0</strong><small>Серия</small></div></div>
+</section>
+<section id="quiz" class="view">
+<button class="back" onclick="showView('home')">← На главную</button>
+<div class="quizbox"><div class="eyebrow" id="quizMode">Тренировка</div><div class="progress"><div id="bar"></div></div><div class="small" id="counter">Вопрос 1 из 10</div><div class="question" id="question">Загрузка…</div><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div><button class="primary next" id="next" onclick="nextQuestion()">Следующий вопрос →</button></div>
+</section>
+<section id="atlas" class="view">
+<button class="back" onclick="showView('home')">← На главную</button>
+<div class="section-head"><h3>Атлас стран</h3><span class="small" id="countryCount"></span></div>
+<input class="search" id="search" placeholder="Поиск страны или столицы…" oninput="renderCountries()">
+<div id="countryList" class="country-list"></div>
+</section>
+<section id="detail" class="view">
+<button class="back" onclick="showView('atlas')">← К атласу</button><div id="detailContent"></div>
+</section>
+<section id="progress" class="view">
+<div class="section-head"><h3>Статистика</h3></div><div class="country-card"><h2>Твой путь в географии</h2><p class="muted">Прогресс сохраняется на этом устройстве автоматически.</p><div class="stats"><div class="stat"><strong id="pAnswered">0</strong><small>Ответов</small></div><div class="stat"><strong id="pCorrect">0%</strong><small>Точность</small></div><div class="stat"><strong id="pBest">0</strong><small>Лучшая серия</small></div></div><button class="back" style="margin-top:18px" onclick="resetProgress()">Сбросить прогресс</button></div></section>
+</main></div>
+<nav><button class="active" data-view="home" onclick="showView('home')"><span class="ni">⌂</span>Главная</button><button data-view="atlas" onclick="showView('atlas')"><span class="ni">🌐</span>Атлас</button><button data-view="progress" onclick="showView('progress')"><span class="ni">🏆</span>Прогресс</button></nav>
+<script>
+const countries=[
+["🇷🇺","Россия","Москва","Европа и Азия","русский","Российский рубль","17 098 246 км²","≈146 млн"],
+["🇫🇷","Франция","Париж","Европа","французский","Евро","551 695 км²","≈68 млн"],
+["🇩🇪","Германия","Берлин","Европа","немецкий","Евро","357 588 км²","≈84 млн"],
+["🇮🇹","Италия","Рим","Европа","итальянский","Евро","301 340 км²","≈59 млн"],
+["🇪🇸","Испания","Мадрид","Европа","испанский","Евро","505 990 км²","≈48 млн"],
+["🇬🇧","Великобритания","Лондон","Европа","английский","Фунт стерлингов","243 610 км²","≈68 млн"],
+["🇺🇸","США","Вашингтон","Северная Америка","английский","Доллар США","9 833 520 км²","≈335 млн"],
+["🇨🇦","Канада","Оттава","Северная Америка","английский, французский","Канадский доллар","9 984 670 км²","≈41 млн"],
+["🇲🇽","Мексика","Мехико","Северная Америка","испанский","Мексиканское песо","1 964 375 км²","≈130 млн"],
+["🇧🇷","Бразилия","Бразилиа","Южная Америка","португальский","Бразильский реал","8 515 767 км²","≈203 млн"],
+["🇦🇷","Аргентина","Буэнос-Айрес","Южная Америка","испанский","Аргентинское песо","2 780 400 км²","≈46 млн"],
+["🇯🇵","Япония","Токио","Азия","японский","Иена","377 975 км²","≈124 млн"],
+["🇨🇳","Китай","Пекин","Азия","китайский","Юань","9 596 961 км²","≈1,41 млрд"],
+["🇮🇳","Индия","Нью-Дели","Азия","хинди, английский и другие","Индийская рупия","3 287 263 км²","≈1,43 млрд"],
+["🇰🇷","Южная Корея","Сеул","Азия","корейский","Южнокорейская вона","100 210 км²","≈52 млн"],
+["🇹🇷","Турция","Анкара","Европа и Азия","турецкий","Турецкая лира","783 562 км²","≈85 млн"],
+["🇪🇬","Египет","Каир","Африка","арабский","Египетский фунт","1 001 450 км²","≈112 млн"],
+["🇿🇦","ЮАР","Претория","Африка","11 официальных языков","Рэнд","1 221 037 км²","≈63 млн"],
+["🇦🇺","Австралия","Канберра","Океания","английский","Австралийский доллар","7 692 024 км²","≈27 млн"],
+["🇳🇿","Новая Зеландия","Веллингтон","Океания","английский, маори","Новозеландский доллар","268 838 км²","≈5 млн"],
+["🇳🇴","Норвегия","Осло","Европа","норвежский","Норвежская крона","385 207 км²","≈5,5 млн"],
+["🇸🇪","Швеция","Стокгольм","Европа","шведский","Шведская крона","450 295 км²","≈10,5 млн"],
+["🇫🇮","Финляндия","Хельсинки","Европа","финский, шведский","Евро","338 455 км²","≈5,6 млн"],
+["🇵🇱","Польша","Варшава","Европа","польский","Злотый","312 696 км²","≈37 млн"],
+["🇺🇦","Украина","Киев","Европа","украинский","Гривна","603 628 км²","≈37 млн"],
+["🇬🇷","Греция","Афины","Европа","греческий","Евро","131 957 км²","≈10 млн"],
+["🇵🇹","Португалия","Лиссабон","Европа","португальский","Евро","92 212 км²","≈10 млн"],
+["🇸🇦","Саудовская Аравия","Эр-Рияд","Азия","арабский","Саудовский риял","2 149 690 км²","≈36 млн"],
+["🇮🇩","Индонезия","Джакарта","Азия","индонезийский","Рупия","1 904 569 км²","≈278 млн"],
+["🇹🇭","Таиланд","Бангкок","Азия","тайский","Бат","513 120 км²","≈72 млн"]
+];
+let state=JSON.parse(localStorage.getItem('geoState')||'{"answered":0,"correct":0,"streak":0,"best":0}');
+let mode='capitals',round=[],idx=0,score=0,locked=false;
+function save(){localStorage.setItem('geoState',JSON.stringify(state));updateStats()}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='atlas')renderCountries();if(id==='progress')updateStats();window.scrollTo(0,0)}
+function updateStats(){let pct=state.answered?Math.round(state.correct/state.answered*100):0;['statAnswered','pAnswered'].forEach(id=>document.getElementById(id).textContent=state.answered);['statCorrect','pCorrect'].forEach(id=>document.getElementById(id).textContent=pct+'%');['statBest','pBest'].forEach(id=>document.getElementById(id).textContent=state.best)}
+function startQuiz(m){mode=m;round=[...countries].sort(()=>Math.random()-.5).slice(0,10);idx=0;score=0;showView('quiz');document.getElementById('quizMode').textContent=m==='capitals'?'Столицы':m==='countries'?'Страны по столицам':'Флаги';renderQuestion()}
+function renderQuestion(){locked=false;let c=round[idx],q,a;if(mode==='capitals'){q='Какая столица у страны '+c[1]+'?';a=c[2]}else if(mode==='countries'){q='Как называется страна со столицей '+c[2]+'?';a=c[1]}else{q='Какой стране принадлежит флаг '+c[0]+'?';a=c[1]}
+document.getElementById('question').textContent=q;document.getElementById('counter').textContent=`Вопрос ${idx+1} из ${round.length}`;document.getElementById('bar').style.width=(idx/round.length*100)+'%';document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';
+let opts=[a];while(opts.length<4){let x=countries[Math.floor(Math.random()*countries.length)];let v=mode==='capitals'?x[2]:x[1];if(!opts.includes(v))opts.push(v)}opts.sort(()=>Math.random()-.5);let box=document.getElementById('choices');box.innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o;b.onclick=()=>answer(b,o,a);box.appendChild(b)})}
+function answer(btn,val,correct){if(locked)return;locked=true;state.answered++;let ok=val===correct;if(ok){score++;state.correct++;state.streak++;state.best=Math.max(state.best,state.streak);btn.classList.add('correct');document.getElementById('feedback').textContent='Верно! Отличная работа.'}else{state.streak=0;btn.classList.add('wrong');document.getElementById('feedback').textContent='Правильный ответ: '+correct;document.querySelectorAll('.choice').forEach(b=>{if(b.textContent===correct)b.classList.add('correct')})}save();document.getElementById('next').style.display='block';document.getElementById('next').textContent=idx===round.length-1?'Завершить тренировку →':'Следующий вопрос →'}
+function nextQuestion(){idx++;if(idx>=round.length){document.getElementById('question').textContent=`Тренировка завершена: ${score} из ${round.length}!`;document.getElementById('choices').innerHTML='';document.getElementById('feedback').textContent=score>=8?'Прекрасный результат!':score>=5?'Хорошее начало — продолжай!':'Повтори материал и попробуй ещё раз.';document.getElementById('bar').style.width='100%';document.getElementById('next').style.display='block';document.getElementById('next').textContent='На главную';document.getElementById('next').onclick=()=>{document.getElementById('next').onclick=nextQuestion;showView('home')};return}renderQuestion()}
+function renderCountries(){let q=(document.getElementById('search')?.value||'').toLowerCase();document.getElementById('countryCount').textContent=countries.length+' стран в базе';let list=document.getElementById('countryList');list.innerHTML='';countries.filter(c=>c[1].toLowerCase().includes(q)||c[2].toLowerCase().includes(q)).forEach(c=>{let b=document.createElement('button');b.className='country-row';b.innerHTML=`<span class="flag">${c[0]}</span><span><b>${c[1]}</b><small>Столица: ${c[2]}</small></span><span style="margin-left:auto;color:#91a1b4">›</span>`;b.onclick=()=>showCountry(c);list.appendChild(b)});if(!list.children.length)list.innerHTML='<div class="empty">Ничего не найдено</div>'}
+function showCountry(c){document.getElementById('detailContent').innerHTML=`<div class="detail"><div class="detail-flag">${c[0]}</div><h2>${c[1]}</h2><div class="muted">${c[3]}</div><div class="facts"><div class="fact"><small>Столица</small><b>${c[2]}</b></div><div class="fact"><small>Площадь</small><b>${c[6]}</b></div><div class="fact"><small>Язык(и)</small><b>${c[4]}</b></div><div class="fact"><small>Валюта</small><b>${c[5]}</b></div><div class="fact"><small>Население</small><b>${c[7]}</b></div></div><p class="muted" style="margin-top:17px">Информация приведена для учебного ознакомления; отдельные показатели округлены.</p></div>`;showView('detail')}
+function resetProgress(){if(confirm('Сбросить всю статистику?')){state={answered:0,correct:0,streak:0,best:0};save()}}
+updateStats();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
